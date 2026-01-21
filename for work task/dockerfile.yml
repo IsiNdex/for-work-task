@@ -1,0 +1,10 @@
+FROM maven:3.9.8-eclipse-temurin-21 AS build
+WORKDIR /student_table
+COPY pom.xml .
+COPY . .
+RUN ./mvnw -DskipTests clean package
+
+FROM openjdk:21-slim
+WORKDIR /student_table
+COPY --from=build /student_table/target/*.jar ./student_table.jar
+ENTRYPOINT ["java", "-jar", "student_table.jar"]
