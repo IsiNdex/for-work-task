@@ -16,6 +16,7 @@ import jakarta.persistence.GeneratedValue;
 
 
 @Entity
+@schema(name = "students")
 @Table(name = "student")
 @Getter
 @Setter
