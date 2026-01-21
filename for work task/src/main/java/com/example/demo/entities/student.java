@@ -16,13 +16,12 @@ import jakarta.persistence.GeneratedValue;
 
 
 @Entity
-@schema(name = "students")
-@Table(name = "student")
+@Table(name = "student", schema = "student")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class student {
+public class Student {
 	
 	@Id
 	@Column(name = "id")
@@ -32,7 +31,7 @@ public class student {
 	@Column(name = "first_name" , nullable = false , length = 40)
 	private String firstName;
 	
-	@Column(name = "lst_name" , nullable = false , length = 40)
+	@Column(name = "last_name" , nullable = false , length = 40)
 	private String lastName;
 	
 	@Column(name = "birth_of_date" , nullable = true)
